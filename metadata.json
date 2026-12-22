@@ -1,0 +1,6 @@
+{
+  "name": "Reel Studio",
+  "description": "A modular, brand-agnostic studio for designing, previewing, and exporting multi-scene social reels, stories, and video frames.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

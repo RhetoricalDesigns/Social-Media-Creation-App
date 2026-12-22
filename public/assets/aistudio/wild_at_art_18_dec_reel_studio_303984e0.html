@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild at Art — 18 Dec Reel Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (editorial gallery serif) & Inter (clean UI sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a86a;
+      --gold-soft: #e2c588;
+      --bg-deep: #111110;
+      --bg-card: #181715;
+      --border-subtle: #2e2a23;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      color: #f4efe6;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .reel-frame {
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(201, 168, 106, 0.24);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #141311; }
+    ::-webkit-scrollbar-thumb { background: #3b352c; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #564d40; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 999px;
+      background: #2f2a22;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--gold);
+      border: 2px solid #141311;
+      margin-top: -5px;
+      box-shadow: 0 0 0 1px rgba(201, 168, 106, 0.45);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 4px;
+      border-radius: 999px;
+      background: #2f2a22;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--gold);
+      border: 2px solid #141311;
+    }
+
+    .scene-pill-active {
+      background: linear-gradient(135deg, rgba(201, 168, 106, 0.24), rgba(201, 168, 106, 0.08));
+      border-color: rgba(201, 168, 106, 0.9) !important;
+      color: #f4efe6 !important;
+    }
+
+    .tab-btn-active {
+      background-color: #24211b;
+      color: #e2c588;
+      border-color: rgba(201, 168, 106, 0.55);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#c9a86a]/30 selection:text-white">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-[#141311]/95 backdrop-blur-md border-b border-[#2b2720]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#c9a86a] to-[#7d5e28] flex items-center justify-center shadow-lg shrink-0">
+          <svg class="w-5 h-5 text-[#141311]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="M10 9l5 3-5 3V9z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif-editorial text-xl sm:text-2xl font-semibold tracking-wide text-[#f4efe6] leading-tight truncate">
+            Wild at Art &mdash; 18 Dec Reel Studio
+          </h1>
+          <p class="text-[11px] sm:text-xs text-[#9e9484] truncate">
+            Harbour Road, Hermanus &bull; Steve Jones Gallery
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="headerDurationBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1c1a16] border border-[#302b23] text-[11px] font-medium text-[#e2c588] whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c9a86a] animate-pulse"></span>
+          1080&times;1920 &middot; 18.0s
+        </span>
+
+        <button id="exportPngBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#221f1a] hover:bg-[#2f2a22] border border-[#3d362b] text-[#f4efe6] font-semibold text-xs transition active:scale-[0.98] cursor-pointer whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-[#c9a86a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          Export PNG
+        </button>
+
+        <button id="exportVideoBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#c9a86a] to-[#a9823f] hover:from-[#d6b676] hover:to-[#b88f47] text-[#141311] font-semibold text-xs shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export Video
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+    <!-- LEFT COLUMN: Live Canvas Preview & Playback Controls -->
+    <section class="lg:col-span-5 flex flex-col items-center gap-4 w-full">
+      <div id="previewFrame" class="group w-full max-w-[350px] aspect-[9/16] rounded-[2rem] overflow-hidden relative bg-[#0c0b09] reel-frame border border-[#3a3328] transition-all duration-300">
+        <canvas id="reelCanvas" width="1080" height="1920" class="w-full h-full block"></canvas>
+
+        <!-- Recording Indicator -->
+        <div id="recordingIndicator" class="hidden pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-red-900/90 border border-red-400/60 text-white text-[11px] font-medium flex items-center gap-1.5 shadow-lg whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
+          Recording Video&hellip;
+        </div>
+
+        <!-- Click-to-play/pause surface -->
+        <button id="canvasOverlayToggle" type="button" aria-label="Toggle Play or Pause" class="absolute inset-0 w-full h-full cursor-pointer focus:outline-none flex items-center justify-center">
+          <span id="centerPlayIcon" class="hidden w-14 h-14 rounded-full bg-black/55 backdrop-blur-sm border border-[#c9a86a]/80 text-[#f4efe6] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+            <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Playback Controls Card -->
+      <div class="w-full max-w-[400px] bg-[#181715] border border-[#2e2a23] rounded-2xl p-4 space-y-3.5 shadow-lg">
+        <div class="space-y-1.5">
+          <input id="timelineSlider" type="range" min="0" max="18000" value="0" step="20" class="w-full" aria-label="Timeline scrubber" />
+          <div class="flex items-center justify-between text-[11px] text-[#9e9484] tabular-nums">
+            <span id="currentTimeLabel">0.0s</span>
+            <span id="activeSceneLabel" class="text-[#c9a86a] font-medium">Scene 1 of 4</span>
+            <span id="totalDurationLabel">18.0s</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5">
+          <button id="restartBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#221f1a] hover:bg-[#2d2821] border border-[#352f27] text-xs font-medium text-[#e5ddd0] flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            Restart
+          </button>
+
+          <button id="playPauseBtn" type="button" class="px-6 py-2 rounded-xl bg-[#c9a86a] hover:bg-[#d7b678] text-[#141311] text-xs font-bold flex items-center gap-1.5 shadow transition cursor-pointer">
+            <svg id="playIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="pauseIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+            </svg>
+            <span id="playPauseText">Pause</span>
+          </button>
+        </div>
+
+        <!-- Scene Jump Buttons -->
+        <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-[#26221c]">
+          <button type="button" data-scene-idx="0" class="scene-jump-btn px-2 py-2 rounded-xl border border-[#2f2a22] bg-[#141311] hover:border-[#c9a86a]/50 text-center transition cursor-pointer">
+            <div class="text-[11px] font-semibold">1</div>
+            <div id="sceneDurLabel0" class="text-[9px] text-[#9e9484]">4.5s</div>
+          </button>
+          <button type="button" data-scene-idx="1" class="scene-jump-btn px-2 py-2 rounded-xl border border-[#2f2a22] bg-[#141311] hover:border-[#c9a86a]/50 text-center transition cursor-pointer">
+            <div class="text-[11px] font-semibold">2</div>
+            <div id="sceneDurLabel1" class="text-[9px] text-[#9e9484]">4.5s</div>
+          </button>
+          <button type="button" data-scene-idx="2" class="scene-jump-btn px-2 py-2 rounded-xl border border-[#2f2a22] bg-[#141311] hover:border-[#c9a86a]/50 text-center transition cursor-pointer">
+            <div class="text-[11px] font-semibold">3</div>
+            <div id="sceneDurLabel2" class="text-[9px] text-[#9e9484]">4.5s</div>
+          </button>
+          <button type="button" data-scene-idx="3" class="scene-jump-btn px-2 py-2 rounded-xl border border-[#2f2a22] bg-[#141311] hover:border-[#c9a86a]/50 text-center transition cursor-pointer">
+            <div class="text-[11px] font-semibold">4</div>
+            <div id="sceneDurLabel3" class="text-[9px] text-[#9e9484]">4.5s</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Tabbed Editor Sidebar -->
+    <section class="lg:col-span-7 bg-[#181715] border border-[#2e2a23] rounded-2xl overflow-hidden shadow-xl flex flex-col">
+      <div class="px-5 py-4 bg-[#141311] border-b border-[#2a251e] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="editorHeading" class="text-sm font-semibold text-[#f4efe6]">Editing Scene 1: Harbour Road Opening</h2>
+          <p class="text-[11px] text-[#9e9484]">Live 60fps canvas preview &bull; safe-zone clamped margins.</p>
+        </div>
+        <button id="resetSceneBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#231f1a] hover:bg-[#2f2922] border border-[#383128] text-[11px] font-medium text-[#e2c588] transition cursor-pointer">
+          Reset Scene
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="px-5 pt-3 border-b border-[#2a251e] flex items-center gap-1.5 overflow-x-auto">
+        <button type="button" data-tab="content" class="tab-btn tab-btn-active px-4 py-2 rounded-t-xl border border-transparent text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+          Content
+        </button>
+        <button type="button" data-tab="media" class="tab-btn px-4 py-2 rounded-t-xl border border-transparent text-xs font-semibold text-[#9e9484] hover:text-[#f4efe6] transition cursor-pointer whitespace-nowrap">
+          Media
+        </button>
+        <button type="button" data-tab="style" class="tab-btn px-4 py-2 rounded-t-xl border border-transparent text-xs font-semibold text-[#9e9484] hover:text-[#f4efe6] transition cursor-pointer whitespace-nowrap">
+          Style
+        </button>
+        <button type="button" data-tab="captions" class="tab-btn px-4 py-2 rounded-t-xl border border-transparent text-xs font-semibold text-[#9e9484] hover:text-[#f4efe6] transition cursor-pointer whitespace-nowrap">
+          Captions
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5">
+
+        <!-- TAB 1: CONTENT -->
+        <div id="tab-content" class="tab-panel space-y-4">
+          <div class="bg-gradient-to-br from-[#231e17] to-[#151310] border border-[#c9a86a]/40 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="inputTopic" class="text-xs font-semibold text-[#e2c588]">Generate from Topic</label>
+              <span class="text-[10px] text-[#9e9484]">Updates all 4 scenes &amp; captions</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="inputTopic" type="text" placeholder="e.g. New Leopard Arrival, Festive Sale, Collector Spotlight..." class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-[#141311] border border-[#342f27] focus:border-[#c9a86a] focus:outline-none text-xs text-[#f4efe6] placeholder-[#6e6659]" />
+              <button id="generateTopicBtn" type="button" class="px-4 py-2 rounded-lg bg-gradient-to-r from-[#c9a86a] to-[#a9823f] hover:from-[#d6b676] hover:to-[#b88f47] text-[#141311] font-semibold text-xs shadow transition active:scale-[0.98] cursor-pointer whitespace-nowrap">
+                Generate
+              </button>
+            </div>
+            <p id="generateFeedback" class="hidden text-[11px] text-[#c9a86a]"></p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3.5">
+            <div>
+              <label for="inputRibbonText" class="block text-xs font-medium text-[#b0a695] mb-1">Top-Left Ribbon Text</label>
+              <input id="inputRibbonText" type="text" class="w-full px-3 py-2 rounded-xl bg-[#141311] border border-[#342f27] focus:border-[#c9a86a] focus:outline-none text-sm text-[#f4efe6]" />
+            </div>
+
+            <div>
+              <label for="inputBadge" class="block text-xs font-medium text-[#b0a695] mb-1">Badge / Eyebrow Tag</label>
+              <input id="inputBadge" type="text" class="w-full px-3 py-2 rounded-xl bg-[#141311] border border-[#342f27] focus:border-[#c9a86a] focus:outline-none text-sm text-[#f4efe6]" />
+            </div>
+
+            <div>
+              <label for="inputHeadline" class="block text-xs font-medium text-[#b0a695] mb-1">Main Headline</label>
+              <input id="inputHeadline" type="text" class="w-full px-3 py-2 rounded-xl bg-[#141311] border border-[#342f27] focus:border-[#c9a86a] focus:outline-none text-sm font-semibold text-[#f4efe6]" />
+            </div>
+
+            <div>
+              <label for="inputSubtitle" class="block text-xs font-medium text-[#b0a695] mb-1">Italic Subtitle</label>
+              <input id="inputSubtitle" type="text" class="w-full px-3 py-2 rounded-xl bg-[#141311] border border-[#342f27] focus:border-[#c9a86a] focus:outline-none text-sm text-[#f4efe6]" />
+            </div>
+
+            <div>
+              <label for="inputCta" class="block text-xs font-medium text-[#b0a695] mb-1">Call to Action (CTA)</label>
+              <input id="inputCta" type="text" class="w-full px-3 py-2 rounded-xl bg-[#141311] border border-[#342f27] focus:border-[#c9a86a] focus:outline-none text-sm text-[#f4efe6]" />
+            </div>
+
+            <div class="bg-[#141311] border border-[#2d2820] rounded-xl p-3.5">
+              <div class="flex justify-between text-xs mb-1.5">
+                <label for="inputDuration" class="text-[#b0a695]">Scene Duration</label>
+                <span id="valDuration" class="text-[#e2c588] tabular-nums font-medium">4.5s</span>
+              </div>
+              <input id="inputDuration" type="range" min="2" max="10" step="0.5" value="4.5" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MEDIA -->
+        <div id="tab-media" class="tab-panel hidden space-y-4">
+          <div id="dropZone" class="border-2 border-dashed border-[#3b342a] hover:border-[#c9a86a] rounded-2xl p-6 text-center bg-[#141311] transition cursor-pointer">
+            <input id="bgFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            <div id="dropZoneEmpty" class="space-y-2">
+              <div class="w-11 h-11 mx-auto rounded-full bg-[#221e18] border border-[#3b342a] flex items-center justify-center text-[#c9a86a]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <p class="text-xs font-medium text-[#e5ddd0]">Click or drag &amp; drop a background photo</p>
+              <p class="text-[11px] text-[#8d8475]">Supports JPG, PNG, or WebP for this scene</p>
+            </div>
+            <div id="dropZonePreview" class="hidden flex flex-col sm:flex-row items-center gap-4 text-left">
+              <img id="bgThumbImg" alt="Uploaded background preview" class="w-20 h-28 object-cover rounded-xl border border-[#3b342a] shrink-0" />
+              <div class="min-w-0 flex-1 space-y-1">
+                <p id="bgFileNameLabel" class="text-xs font-semibold text-[#f4efe6] truncate">photo.jpg</p>
+                <p class="text-[11px] text-[#9e9484]">Click here to replace image</p>
+                <button id="removeBgBtn" type="button" class="mt-2 px-3 py-1 rounded-lg bg-red-950/70 hover:bg-red-900/70 border border-red-700/50 text-[11px] text-red-200 transition cursor-pointer">
+                  Remove Image
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#141311] border border-[#2d2820] rounded-xl p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-[#e5ddd0] cursor-pointer">
+                <input id="toggleKenBurns" type="checkbox" checked class="accent-[#c9a86a] w-4 h-4 cursor-pointer" />
+                Smooth Ken Burns Slow Zoom &amp; Pan
+              </label>
+              <button id="resetMediaBtn" type="button" class="text-[11px] text-[#c9a86a] hover:underline cursor-pointer">Reset Framing</button>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="inputImgZoom" class="text-[#b0a695]">Image Zoom</label>
+                <span id="valImgZoom" class="text-[#e2c588] tabular-nums">1.00&times;</span>
+              </div>
+              <input id="inputImgZoom" type="range" min="1" max="2.2" step="0.02" value="1" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="inputImgPanX" class="text-[#b0a695]">Pan Horizontal (X)</label>
+                <span id="valImgPanX" class="text-[#e2c588] tabular-nums">0%</span>
+              </div>
+              <input id="inputImgPanX" type="range" min="-50" max="50" step="1" value="0" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="inputImgPanY" class="text-[#b0a695]">Pan Vertical (Y)</label>
+                <span id="valImgPanY" class="text-[#e2c588] tabular-nums">0%</span>
+              </div>
+              <input id="inputImgPanY" type="range" min="-50" max="50" step="1" value="0" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: STYLE -->
+        <div id="tab-style" class="tab-panel hidden space-y-4">
+          <!-- Three Aspect Ratios -->
+          <div class="bg-[#141311] border border-[#2d2820] rounded-xl p-4 space-y-2.5">
+            <span class="block text-xs font-semibold text-[#e2c588]">Aspect Ratio (3 Formats)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-ratio="9:16" class="ratio-btn py-2.5 px-2 rounded-xl border border-[#c9a86a] bg-[#262119] text-xs font-semibold text-[#e2c588] transition cursor-pointer">
+                Portrait<br /><span class="text-[10px] font-normal opacity-80">9:16 &middot; 1080&times;1920</span>
+              </button>
+              <button type="button" data-ratio="1:1" class="ratio-btn py-2.5 px-2 rounded-xl border border-[#342f27] bg-[#141311] text-xs font-medium text-[#b0a695] hover:border-[#c9a86a]/60 transition cursor-pointer">
+                Square<br /><span class="text-[10px] font-normal opacity-80">1:1 &middot; 1080&times;1080</span>
+              </button>
+              <button type="button" data-ratio="16:9" class="ratio-btn py-2.5 px-2 rounded-xl border border-[#342f27] bg-[#141311] text-xs font-medium text-[#b0a695] hover:border-[#c9a86a]/60 transition cursor-pointer">
+                Landscape<br /><span class="text-[10px] font-normal opacity-80">16:9 &middot; 1920&times;1080</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center justify-between gap-2 bg-[#141311] border border-[#2d2820] rounded-xl px-3.5 py-2.5 cursor-pointer">
+              <span class="text-xs text-[#b0a695]">Text Colour</span>
+              <input id="inputTextColor" type="color" value="#f4efe6" class="w-7 h-7 rounded bg-transparent border-0 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-[#141311] border border-[#2d2820] rounded-xl px-3.5 py-2.5 cursor-pointer">
+              <span class="text-xs text-[#b0a695]">Accent Colour</span>
+              <input id="inputAccentColor" type="color" value="#c9a86a" class="w-7 h-7 rounded bg-transparent border-0 cursor-pointer" />
+            </label>
+          </div>
+
+          <div class="bg-[#141311] border border-[#2d2820] rounded-xl p-4 space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="inputFontScale" class="text-[#b0a695]">Font Scale</label>
+                <span id="valFontScale" class="text-[#e2c588] tabular-nums">1.00&times;</span>
+              </div>
+              <input id="inputFontScale" type="range" min="0.72" max="1.30" step="0.02" value="1" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="inputOverlayOpacity" class="text-[#b0a695]">Dark Overlay Opacity</label>
+                <span id="valOverlayOpacity" class="text-[#e2c588] tabular-nums">35%</span>
+              </div>
+              <input id="inputOverlayOpacity" type="range" min="0" max="0.82" step="0.02" value="0.35" class="w-full" />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-medium text-[#b0a695] mb-2">Vertical Position (clamped inside Safe Zone)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-pos="top" class="pos-btn py-2 rounded-xl border border-[#342f27] bg-[#141311] text-xs font-medium text-[#b0a695] hover:border-[#c9a86a]/60 transition cursor-pointer">Top</button>
+              <button type="button" data-pos="center" class="pos-btn py-2 rounded-xl border border-[#342f27] bg-[#141311] text-xs font-medium text-[#b0a695] hover:border-[#c9a86a]/60 transition cursor-pointer">Centre</button>
+              <button type="button" data-pos="bottom" class="pos-btn py-2 rounded-xl border border-[#342f27] bg-[#141311] text-xs font-medium text-[#b0a695] hover:border-[#c9a86a]/60 transition cursor-pointer">Bottom</button>
+            </div>
+          </div>
+
+          <!-- Visual Toggles -->
+          <div class="bg-[#141311] border border-[#2d2820] rounded-xl p-4 grid grid-cols-2 gap-3 text-xs text-[#d6cec0]">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="toggleShowRibbon" type="checkbox" checked class="accent-[#c9a86a] w-4 h-4 cursor-pointer" />
+              Show Ribbon
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="toggleShowTimer" type="checkbox" checked class="accent-[#c9a86a] w-4 h-4 cursor-pointer" />
+              Show Timer Pill
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="toggleParticles" type="checkbox" checked class="accent-[#c9a86a] w-4 h-4 cursor-pointer" />
+              Golden Dust Motes
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="toggleSafeZones" type="checkbox" class="accent-[#c9a86a] w-4 h-4 cursor-pointer" />
+              Safe-Zone Guides
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 4: CAPTIONS -->
+        <div id="tab-captions" class="tab-panel hidden space-y-4">
+          <div class="flex items-center gap-2">
+            <button type="button" data-cap="instagram" class="cap-toggle-btn px-3.5 py-1.5 rounded-lg bg-[#24211b] border border-[#c9a86a]/60 text-xs font-semibold text-[#e2c588] cursor-pointer">Instagram Reel</button>
+            <button type="button" data-cap="facebook" class="cap-toggle-btn px-3.5 py-1.5 rounded-lg bg-[#141311] border border-[#342f27] text-xs font-semibold text-[#9e9484] cursor-pointer">Facebook Reel</button>
+          </div>
+
+          <div class="bg-[#141311] border border-[#2d2820] rounded-xl p-4 space-y-3">
+            <pre id="captionOutput" class="whitespace-pre-wrap font-sans text-xs sm:text-[13px] leading-relaxed text-[#e8e0d3]"></pre>
+            <div class="pt-2 border-t border-[#26221c] flex items-center justify-between gap-2">
+              <span id="copyFeedback" class="text-[11px] text-[#c9a86a] opacity-0 transition-opacity">Copied to clipboard!</span>
+              <button id="copyCaptionBtn" type="button" class="px-4 py-2 rounded-xl bg-[#c9a86a] hover:bg-[#d7b678] text-[#141311] text-xs font-semibold transition cursor-pointer">
+                Copy Caption
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#1f1c17] border border-[#c9a86a]/70 text-[#f4efe6] text-xs px-4 py-3 rounded-xl shadow-2xl">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // Three Aspect Ratios: Portrait (9:16), Square (1:1), Landscape (16:9)
+    const RATIOS = {
+      '9:16': { w: 1080, h: 1920, aspect: '9/16', maxW: '350px', safeX: 90, safeTop: 170, safeBottom: 240, baseScale: 1.0 },
+      '1:1':  { w: 1080, h: 1080, aspect: '1/1',  maxW: '420px', safeX: 76, safeTop: 120, safeBottom: 120, baseScale: 0.78 },
+      '16:9': { w: 1920, h: 1080, aspect: '16/9', maxW: '100%',  safeX: 120, safeTop: 120, safeBottom: 120, baseScale: 0.84 }
+    };
+
+    let currentRatioKey = '9:16';
+    let LOGICAL_W = RATIOS[currentRatioKey].w;
+    let LOGICAL_H = RATIOS[currentRatioKey].h;
+    let SAFE_LEFT = RATIOS[currentRatioKey].safeX;
+    let SAFE_RIGHT = RATIOS[currentRatioKey].safeX;
+    let SAFE_TOP = RATIOS[currentRatioKey].safeTop;
+    let SAFE_BOTTOM = RATIOS[currentRatioKey].safeBottom;
+
+    const canvas = document.getElementById('reelCanvas');
+    const ctx = canvas.getContext('2d');
+    const previewFrame = document.getElementById('previewFrame');
+
+    // Ready-to-copy Captions (South African / British English)
+    const CAPTIONS = {
+      instagram: `December light on Harbour Road has a warmth all its own. Step inside Wild at Art in Hermanus and experience Steve Jones’s original African wildlife oil paintings up close — from the expressive brushwork of “The Twitches” to quiet coastal moments in the gallery.\n\n📍 Harbour Road, Hermanus\n🕙 Open daily: 10:00 – 17:00\n🌐 Enquire online at wildatart.co.za\n\n#WildAtArt #SteveJonesArt #HermanusGallery #HarbourRoadHermanus #SouthAfricanWildlifeArt #OilPainting #WildlifeArt #CollectOriginalArt #HermanusDecember #ArtGallerySA`,
+      facebook: `Visit Wild at Art on Harbour Road, Hermanus this December!\n\nTake a short walk inside the gallery to enjoy festive afternoon light, rich oil-on-canvas textures, and featured original African wildlife paintings by Steve Jones — including “The Twitches”. Whether you are exploring Hermanus on holiday or searching for a statement piece for your collection, we would love to welcome you.\n\n📍 Harbour Road, Hermanus, Western Cape\n🕙 Open daily from 10:00 to 17:00\n💬 Send us a message or visit wildatart.co.za for dimensions and pricing.\n\n#WildAtArt #Hermanus #WildlifePaintings #OriginalArt #SouthAfricanArt #HarbourRoad`
+    };
+
+    function createDefaultScenes() {
+      return [
+        {
+          name: 'Harbour Road Opening',
+          ribbonText: 'HARBOUR ROAD • HERMANUS',
+          badge: 'DECEMBER 2026 • FESTIVE EDITION',
+          headline: 'Wild at Art',
+          subtitle: 'Harbour Road, Hermanus',
+          cta: 'Original Wildlife Oil Paintings by Steve Jones',
+          textColor: '#f4efe6',
+          accentColor: '#c9a86a',
+          overlayOpacity: 0.34,
+          fontScale: 1.0,
+          position: 'center',
+          duration: 4.5,
+          bgImage: null,
+          bgFileName: '',
+          imgZoom: 1.0,
+          imgPanX: 0,
+          imgPanY: 0,
+          kenBurns: true
+        },
+        {
+          name: 'Gallery Interior',
+          ribbonText: 'IN THE GALLERY',
+          badge: 'OPEN DAILY • 10:00 – 17:00',
+          headline: 'Step Inside the Gallery',
+          subtitle: 'Festive afternoon light on crisp white walls',
+          cta: 'Browse original African wildlife works',
+          textColor: '#f4efe6',
+          accentColor: '#c9a86a',
+          overlayOpacity: 0.42,
+          fontScale: 0.96,
+          position: 'bottom',
+          duration: 4.5,
+          bgImage: null,
+          bgFileName: '',
+          imgZoom: 1.0,
+          imgPanX: 0,
+          imgPanY: 0,
+          kenBurns: true
+        },
+        {
+          name: 'The Twitches Spotlight',
+          ribbonText: 'SPOTLIGHT PIECE',
+          badge: 'AVAILABLE NOW',
+          headline: 'The Twitches',
+          subtitle: 'Rich brushwork & textured oil on canvas',
+          cta: 'Enquire in-gallery or online at wildatart.co.za',
+          textColor: '#f4efe6',
+          accentColor: '#c9a86a',
+          overlayOpacity: 0.44,
+          fontScale: 1.0,
+          position: 'bottom',
+          duration: 4.5,
+          bgImage: null,
+          bgFileName: '',
+          imgZoom: 1.0,
+          imgPanX: 0,
+          imgPanY: 0,
+          kenBurns: true
+        },
+        {
+          name: 'Festive Closing CTA',
+          ribbonText: 'VISIT US THIS DECEMBER',
+          badge: 'WILD AT ART • HERMANUS',
+          headline: 'Collect Something Wild',
+          subtitle: 'Harbour Road, Hermanus, Western Cape',
+          cta: 'DM or visit wildatart.co.za for dimensions & prices',
+          textColor: '#f4efe6',
+          accentColor: '#c9a86a',
+          overlayOpacity: 0.38,
+          fontScale: 0.98,
+          position: 'center',
+          duration: 4.5,
+          bgImage: null,
+          bgFileName: '',
+          imgZoom: 1.0,
+          imgPanX: 0,
+          imgPanY: 0,
+          kenBurns: true
+        }
+      ];
+    }
+
+    let scenes = createDefaultScenes();
+    let selectedSceneIdx = 0;
+
+    // Global toggles
+    let showRibbon = true;
+    let showTimer = true;
+    let showParticles = true;
+    let showSafeZones = false;
+
+    // Playback state
+    let isPlaying = true;
+    let currentTimeMs = 0;
+    let lastTimestamp = null;
+    let activeCaptionKey = 'instagram';
+
+    // Warm golden dust motes (normalized coordinates so they adapt across all 3 aspect ratios)
+    const particles = Array.from({ length: 32 }, (_, i) => ({
+      nx: ((i * 0.173) % 1),
+      ny: ((i * 0.293) % 1),
+      r: 4 + (i % 5) * 4.5,
+      speed: 0.015 + (i % 4) * 0.008,
+      alpha: 0.08 + (i % 4) * 0.045,
+      phase: i * 0.7
+    }));
+
+    // Toast helper
+    const toastBanner = document.getElementById('toastBanner');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+    function showToast(msg, ms = 3200) {
+      toastText.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), ms);
+    }
+
+    // DOM refs
+    const timelineSlider = document.getElementById('timelineSlider');
+    const currentTimeLabel = document.getElementById('currentTimeLabel');
+    const totalDurationLabel = document.getElementById('totalDurationLabel');
+    const activeSceneLabel = document.getElementById('activeSceneLabel');
+    const headerDurationBadge = document.getElementById('headerDurationBadge');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playPauseText = document.getElementById('playPauseText');
+    const restartBtn = document.getElementById('restartBtn');
+    const canvasOverlayToggle = document.getElementById('canvasOverlayToggle');
+    const centerPlayIcon = document.getElementById('centerPlayIcon');
+    const sceneButtons = Array.from(document.querySelectorAll('.scene-jump-btn'));
+
+    const editorHeading = document.getElementById('editorHeading');
+    const resetSceneBtn = document.getElementById('resetSceneBtn');
+    const inputTopic = document.getElementById('inputTopic');
+    const generateTopicBtn = document.getElementById('generateTopicBtn');
+    const generateFeedback = document.getElementById('generateFeedback');
+    const inputRibbonText = document.getElementById('inputRibbonText');
+    const inputBadge = document.getElementById('inputBadge');
+    const inputHeadline = document.getElementById('inputHeadline');
+    const inputSubtitle = document.getElementById('inputSubtitle');
+    const inputCta = document.getElementById('inputCta');
+    const inputDuration = document.getElementById('inputDuration');
+    const valDuration = document.getElementById('valDuration');
+
+    const dropZone = document.getElementById('dropZone');
+    const bgFileInput = document.getElementById('bgFileInput');
+    const dropZoneEmpty = document.getElementById('dropZoneEmpty');
+    const dropZonePreview = document.getElementById('dropZonePreview');
+    const bgThumbImg = document.getElementById('bgThumbImg');
+    const bgFileNameLabel = document.getElementById('bgFileNameLabel');
+    const removeBgBtn = document.getElementById('removeBgBtn');
+    const toggleKenBurns = document.getElementById('toggleKenBurns');
+    const resetMediaBtn = document.getElementById('resetMediaBtn');
+    const inputImgZoom = document.getElementById('inputImgZoom');
+    const inputImgPanX = document.getElementById('inputImgPanX');
+    const inputImgPanY = document.getElementById('inputImgPanY');
+    const valImgZoom = document.getElementById('valImgZoom');
+    const valImgPanX = document.getElementById('valImgPanX');
+    const valImgPanY = document.getElementById('valImgPanY');
+
+    const ratioButtons = Array.from(document.querySelectorAll('.ratio-btn'));
+    const inputTextColor = document.getElementById('inputTextColor');
+    const inputAccentColor = document.getElementById('inputAccentColor');
+    const inputFontScale = document.getElementById('inputFontScale');
+    const valFontScale = document.getElementById('valFontScale');
+    const inputOverlayOpacity = document.getElementById('inputOverlayOpacity');
+    const valOverlayOpacity = document.getElementById('valOverlayOpacity');
+    const posButtons = Array.from(document.querySelectorAll('.pos-btn'));
+    const toggleShowRibbon = document.getElementById('toggleShowRibbon');
+    const toggleShowTimer = document.getElementById('toggleShowTimer');
+    const toggleParticles = document.getElementById('toggleParticles');
+    const toggleSafeZones = document.getElementById('toggleSafeZones');
+
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+
+    const captionOutput = document.getElementById('captionOutput');
+    const copyCaptionBtn = document.getElementById('copyCaptionBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const capToggleButtons = Array.from(document.querySelectorAll('.cap-toggle-btn'));
+
+    const exportPngBtn = document.getElementById('exportPngBtn');
+    const exportVideoBtn = document.getElementById('exportVideoBtn');
+    const recordingIndicator = document.getElementById('recordingIndicator');
+
+    function getTotalMs() {
+      return scenes.reduce((sum, s) => sum + s.duration * 1000, 0);
+    }
+
+    function getSceneInfo(timeMs) {
+      let elapsed = 0;
+      for (let i = 0; i < scenes.length; i++) {
+        const dur = scenes[i].duration * 1000;
+        if (timeMs < elapsed + dur || i === scenes.length - 1) {
+          const localMs = Math.max(0, Math.min(dur, timeMs - elapsed));
+          return { index: i, progress: dur > 0 ? localMs / dur : 0, localMs, dur };
+        }
+        elapsed += dur;
+      }
+      return { index: 0, progress: 0, localMs: 0, dur: 4500 };
+    }
+
+    function easeOutCubic(t) {
+      const c = Math.max(0, Math.min(1, t));
+      return 1 - Math.pow(1 - c, 3);
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function wrapText(c, text, maxWidth) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (c.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawUploadedBackground(c, scene, p, w, h) {
+      const img = scene.bgImage;
+      const imgAspect = img.naturalWidth / img.naturalHeight;
+      const canvasAspect = w / h;
+      let baseW, baseH;
+      if (imgAspect > canvasAspect) {
+        baseH = h;
+        baseW = h * imgAspect;
+      } else {
+        baseW = w;
+        baseH = w / imgAspect;
+      }
+      const kenBurnsZoom = scene.kenBurns ? (1.0 + p * 0.08) : 1.0;
+      const kenBurnsPanX = scene.kenBurns ? Math.sin(p * Math.PI) * 18 : 0;
+      const zoom = scene.imgZoom * kenBurnsZoom;
+      const drawW = baseW * zoom;
+      const drawH = baseH * zoom;
+      const maxOffsetX = (drawW - w) / 2;
+      const maxOffsetY = (drawH - h) / 2;
+      const cx = (w - drawW) / 2 - (scene.imgPanX / 50) * Math.max(maxOffsetX, w * 0.14) + kenBurnsPanX;
+      const cy = (h - drawH) / 2 - (scene.imgPanY / 50) * Math.max(maxOffsetY, h * 0.14);
+      c.drawImage(img, cx, cy, drawW, drawH);
+    }
+
+    function drawDefaultBackground(c, sceneIdx, p, totalSec, w, h) {
+      if (sceneIdx === 0) {
+        const grad = c.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#12100d');
+        grad.addColorStop(0.46, '#2b2217');
+        grad.addColorStop(0.76, '#7a592b');
+        grad.addColorStop(1, '#1a1510');
+        c.fillStyle = grad;
+        c.fillRect(0, 0, w, h);
+
+        const sun = c.createRadialGradient(w * 0.66, h * 0.54, 20, w * 0.66, h * 0.54, w * 0.55);
+        sun.addColorStop(0, 'rgba(226, 197, 136, 0.36)');
+        sun.addColorStop(1, 'rgba(226, 197, 136, 0)');
+        c.fillStyle = sun;
+        c.fillRect(0, 0, w, h);
+
+        // Coastal headland silhouette positioned cleanly low
+        c.fillStyle = 'rgba(22, 19, 15, 0.85)';
+        c.beginPath();
+        c.moveTo(0, h * 0.84);
+        c.quadraticCurveTo(w * 0.25, h * 0.76, w * 0.52, h * 0.81);
+        c.quadraticCurveTo(w * 0.78, h * 0.77, w, h * 0.83);
+        c.lineTo(w, h);
+        c.lineTo(0, h);
+        c.closePath();
+        c.fill();
+      } else if (sceneIdx === 1) {
+        c.save();
+        const zoom = 1.0 + p * 0.07;
+        c.translate(w / 2, h / 2);
+        c.scale(zoom, zoom);
+        c.translate(-w / 2, -h / 2);
+
+        const wallGrad = c.createLinearGradient(0, 0, 0, h);
+        wallGrad.addColorStop(0, '#221e19');
+        wallGrad.addColorStop(0.65, '#3b342b');
+        wallGrad.addColorStop(1, '#191612');
+        c.fillStyle = wallGrad;
+        c.fillRect(0, 0, w, h);
+
+        [w * 0.3, w * 0.7].forEach((sx) => {
+          const spot = c.createRadialGradient(sx, h * 0.14, 15, sx, h * 0.38, Math.min(w, h) * 0.45);
+          spot.addColorStop(0, 'rgba(245, 226, 186, 0.30)');
+          spot.addColorStop(1, 'rgba(245, 226, 186, 0)');
+          c.fillStyle = spot;
+          c.fillRect(0, 0, w, h);
+        });
+
+        // Framed gallery canvases
+        c.fillStyle = '#1b1814';
+        c.strokeStyle = '#c9a86a';
+        c.lineWidth = 4;
+        const fw = Math.min(w * 0.3, 340);
+        const fh = Math.min(h * 0.34, 420);
+        roundRect(c, w * 0.14, h * 0.24, fw, fh, 12);
+        c.fill(); c.stroke();
+        roundRect(c, w - w * 0.14 - fw, h * 0.27, fw, fh * 0.85, 12);
+        c.fill(); c.stroke();
+        c.restore();
+      } else if (sceneIdx === 2) {
+        const bg = c.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#1c1813');
+        bg.addColorStop(0.5, '#403122');
+        bg.addColorStop(1, '#17130f');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, w, h);
+
+        c.save();
+        const drift = p * 44;
+        const colors = ['#7d5e37', '#c9a86a', '#4f3a25', '#9e7c4d', '#2d241b'];
+        for (let i = 0; i < 36; i++) {
+          c.fillStyle = colors[i % colors.length];
+          c.globalAlpha = 0.24 + (i % 3) * 0.08;
+          const bx = ((i * 173) % (w + 200)) - 100 + Math.sin(totalSec * 0.6 + i) * 20;
+          const by = ((i * 211) % (h + 200)) - 100 + drift * ((i % 3) - 1) * 0.45;
+          const bw = 180 + (i % 5) * 60;
+          const bh = 26 + (i % 4) * 12;
+          c.save();
+          c.translate(bx, by);
+          c.rotate(((i % 7) - 3) * 0.14);
+          roundRect(c, -bw / 2, -bh / 2, bw, bh, 12);
+          c.fill();
+          c.restore();
+        }
+        c.restore();
+      } else {
+        const grad = c.createRadialGradient(w * 0.5, h * 0.45, 50, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+        grad.addColorStop(0, '#362a1a');
+        grad.addColorStop(0.6, '#1a1612');
+        grad.addColorStop(1, '#0e0c0a');
+        c.fillStyle = grad;
+        c.fillRect(0, 0, w, h);
+      }
+    }
+
+    function drawParticles(c, totalSec, w, h) {
+      if (!showParticles) return;
+      c.save();
+      for (const pt of particles) {
+        const yNorm = (pt.ny - totalSec * pt.speed) % 1;
+        const py = (yNorm < 0 ? yNorm + 1 : yNorm) * h;
+        const px = pt.nx * w + Math.sin(totalSec * 0.75 + pt.phase) * 22;
+        c.beginPath();
+        c.arc(px, py, pt.r, 0, Math.PI * 2);
+        c.fillStyle = `rgba(226, 197, 136, ${pt.alpha})`;
+        c.fill();
+      }
+      c.restore();
+    }
+
+    function drawSceneContent(c, sceneIdx, p, totalSec, alphaMul = 1.0) {
+      const s = scenes[sceneIdx];
+      const w = LOGICAL_W;
+      const h = LOGICAL_H;
+      const ratioCfg = RATIOS[currentRatioKey];
+      const maxTextWidth = w - SAFE_LEFT - SAFE_RIGHT;
+
+      c.save();
+      c.globalAlpha = alphaMul;
+
+      if (s.bgImage) {
+        drawUploadedBackground(c, s, p, w, h);
+      } else {
+        drawDefaultBackground(c, sceneIdx, p, totalSec, w, h);
+      }
+
+      drawParticles(c, totalSec, w, h);
+
+      // Dark legibility overlay
+      c.fillStyle = `rgba(12, 10, 8, ${s.overlayOpacity})`;
+      c.fillRect(0, 0, w, h);
+
+      // Subtle vignette
+      const vig = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.74);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(10,9,8,0.58)');
+      c.fillStyle = vig;
+      c.fillRect(0, 0, w, h);
+
+      const enter = easeOutCubic(p * 2.1);
+
+      // Closing scene gold frame border
+      if (sceneIdx === 3) {
+        c.save();
+        c.strokeStyle = s.accentColor;
+        c.globalAlpha = alphaMul * 0.45 * enter;
+        c.lineWidth = 3;
+        roundRect(c, 52, 132, w - 104, h - 220, 32);
+        c.stroke();
+        c.restore();
+      }
+
+      // Measure wrapped vertical stack
+      const scale = s.fontScale * ratioCfg.baseScale;
+      const badgeSize = Math.round(28 * scale);
+      const headSize = Math.round(108 * scale);
+      const subSize = Math.round(50 * scale);
+      const ctaSize = Math.round(28 * scale);
+
+      c.font = `600 ${badgeSize}px Inter, sans-serif`;
+      const badgeLines = s.badge.trim() ? wrapText(c, s.badge.toUpperCase(), maxTextWidth - 60) : [];
+
+      c.font = `600 ${headSize}px "Cormorant Garamond", Georgia, serif`;
+      const headLines = s.headline.trim() ? wrapText(c, s.headline, maxTextWidth - 60) : [];
+
+      c.font = `italic 400 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+      const subLines = s.subtitle.trim() ? wrapText(c, s.subtitle, maxTextWidth - 60) : [];
+
+      c.font = `500 ${ctaSize}px Inter, sans-serif`;
+      const ctaLines = s.cta.trim() ? wrapText(c, s.cta, maxTextWidth - 60) : [];
+
+      const badgeH = badgeLines.length * (badgeSize * 1.32);
+      const dividerGap = badgeLines.length ? 36 * scale : 0;
+      const headH = headLines.length * (headSize * 1.06);
+      const subGap = subLines.length ? 20 * scale : 0;
+      const subH = subLines.length * (subSize * 1.18);
+      const ctaGap = ctaLines.length ? 24 * scale : 0;
+      const ctaH = ctaLines.length * (ctaSize * 1.38);
+
+      const blockH = badgeH + dividerGap + headH + subGap + subH + ctaGap + ctaH;
+
+      let desiredTop = (h - blockH) / 2;
+      if (s.position === 'top') desiredTop = SAFE_TOP + 34;
+      else if (s.position === 'bottom') desiredTop = h - SAFE_BOTTOM - blockH - 28;
+
+      const clampedTop = Math.max(SAFE_TOP, Math.min(desiredTop, h - SAFE_BOTTOM - blockH));
+      const slideY = (1 - enter) * 36;
+
+      c.save();
+      c.globalAlpha = alphaMul * enter;
+      c.textAlign = 'center';
+      c.textBaseline = 'top';
+
+      // Soft scrim card when image is uploaded or on busy scenes
+      if (s.bgImage || sceneIdx === 1 || sceneIdx === 2) {
+        const padX = 44;
+        const padY = 40;
+        const cardW = maxTextWidth + padX;
+        const cardH = blockH + padY * 2;
+        c.fillStyle = 'rgba(14, 12, 10, 0.56)';
+        roundRect(c, (w - cardW) / 2, clampedTop - padY + slideY, cardW, cardH, 30);
+        c.fill();
+      }
+
+      let curY = clampedTop + slideY;
+
+      // Badge with subtle shimmer glow
+      if (badgeLines.length) {
+        const shimmer = 0.85 + 0.15 * Math.sin(totalSec * 3.0);
+        c.save();
+        c.globalAlpha = alphaMul * enter * shimmer;
+        c.fillStyle = s.accentColor;
+        c.font = `600 ${badgeSize}px Inter, sans-serif`;
+        for (const line of badgeLines) {
+          c.fillText(line, w / 2, curY);
+          curY += badgeSize * 1.32;
+        }
+        c.restore();
+
+        // Wipe-in horizontal gold rule
+        c.strokeStyle = s.accentColor;
+        c.lineWidth = 3;
+        const half = Math.min(120, maxTextWidth * 0.18) * enter;
+        c.beginPath();
+        c.moveTo(w / 2 - half, curY + 12 * scale);
+        c.lineTo(w / 2 + half, curY + 12 * scale);
+        c.stroke();
+        curY += dividerGap;
+      }
+
+      // Headline
+      if (headLines.length) {
+        c.fillStyle = s.textColor;
+        c.font = `600 ${headSize}px "Cormorant Garamond", Georgia, serif`;
+        for (const line of headLines) {
+          c.fillText(line, w / 2, curY);
+          curY += headSize * 1.06;
+        }
+        curY += subGap;
+      }
+
+      // Subtitle
+      if (subLines.length) {
+        c.fillStyle = s.textColor;
+        c.globalAlpha = alphaMul * enter * 0.92;
+        c.font = `italic 400 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+        for (const line of subLines) {
+          c.fillText(line, w / 2, curY);
+          curY += subSize * 1.18;
+        }
+        curY += ctaGap;
+      }
+
+      // Staggered CTA
+      if (ctaLines.length) {
+        const subEnter = easeOutCubic((p - 0.1) * 2.2);
+        c.globalAlpha = alphaMul * subEnter;
+        c.fillStyle = s.accentColor;
+        c.font = `500 ${ctaSize}px Inter, sans-serif`;
+        for (const line of ctaLines) {
+          c.fillText(line, w / 2, curY);
+          curY += ctaSize * 1.38;
+        }
+      }
+
+      c.restore();
+      c.restore();
+    }
+
+    function drawCanvasOverlays(scene, sceneIdx, timeMs, totalMs) {
+      const pillY = 48;
+      const pillH = 56;
+      ctx.save();
+      ctx.font = '600 24px Inter, sans-serif';
+      ctx.textBaseline = 'middle';
+
+      if (showRibbon) {
+        const ribbonLabel = (scene.ribbonText || `SCENE ${sceneIdx + 1} / ${scenes.length}`).toUpperCase();
+        const maxRibbonW = LOGICAL_W - 340;
+        const textW = ctx.measureText(ribbonLabel).width;
+        const boxW = Math.min(maxRibbonW, textW + 52);
+        const x = 52;
+
+        ctx.fillStyle = 'rgba(14, 12, 10, 0.68)';
+        ctx.strokeStyle = 'rgba(201, 168, 106, 0.5)';
+        ctx.lineWidth = 2;
+        roundRect(ctx, x, pillY, boxW, pillH, 999);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f4efe6';
+        ctx.textAlign = 'left';
+        ctx.save();
+        ctx.beginPath();
+        roundRect(ctx, x + 20, pillY, boxW - 40, pillH, 999);
+        ctx.clip();
+        ctx.fillText(ribbonLabel, x + 26, pillY + pillH / 2 + 1);
+        ctx.restore();
+      }
+
+      if (showTimer) {
+        const sNow = String(Math.floor(timeMs / 1000)).padStart(2, '0');
+        const sTot = String(Math.floor(totalMs / 1000)).padStart(2, '0');
+        const timerStr = `00:${sNow} / 00:${sTot}`;
+        const boxW = ctx.measureText(timerStr).width + 44;
+        const x = LOGICAL_W - 52 - boxW;
+
+        ctx.fillStyle = 'rgba(14, 12, 10, 0.68)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 2;
+        roundRect(ctx, x, pillY, boxW, pillH, 999);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f4efe6';
+        ctx.textAlign = 'center';
+        ctx.fillText(timerStr, x + boxW / 2, pillY + pillH / 2 + 1);
+      }
+
+      if (showSafeZones) {
+        ctx.strokeStyle = 'rgba(201, 168, 106, 0.8)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([16, 12]);
+        ctx.strokeRect(SAFE_LEFT, SAFE_TOP, LOGICAL_W - SAFE_LEFT - SAFE_RIGHT, LOGICAL_H - SAFE_TOP - SAFE_BOTTOM);
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(201, 168, 106, 0.92)';
+        ctx.font = '600 20px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`SAFE ZONE (${currentRatioKey})`, SAFE_LEFT + 12, SAFE_TOP - 22);
+      }
+
+      // Inset bottom progress bar
+      const barMarginX = 52;
+      const barW = LOGICAL_W - barMarginX * 2;
+      const barY = LOGICAL_H - 38;
+      const barH = 9;
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      roundRect(ctx, barMarginX, barY, barW, barH, 999);
+      ctx.fill();
+      ctx.fillStyle = scene.accentColor;
+      roundRect(ctx, barMarginX, barY, Math.max(barH, barW * (timeMs / totalMs)), barH, 999);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function renderFrame(timeMs) {
+      const totalMs = getTotalMs();
+      const info = getSceneInfo(timeMs);
+      const totalSec = timeMs / 1000;
+
+      // Smooth cross-fade during last 450ms of each scene
+      const fadeMs = 450;
+      const remaining = info.dur - info.localMs;
+      drawSceneContent(ctx, info.index, info.progress, totalSec, 1.0);
+      if (remaining < fadeMs) {
+        const nextIdx = (info.index + 1) % scenes.length;
+        const nextAlpha = 1 - remaining / fadeMs;
+        drawSceneContent(ctx, nextIdx, nextAlpha * 0.15, totalSec, nextAlpha);
+      }
+
+      drawCanvasOverlays(scenes[info.index], info.index, timeMs, totalMs);
+
+      timelineSlider.max = totalMs;
+      timelineSlider.value = Math.round(timeMs);
+      currentTimeLabel.textContent = `${(timeMs / 1000).toFixed(1)}s`;
+      totalDurationLabel.textContent = `${(totalMs / 1000).toFixed(1)}s`;
+      activeSceneLabel.textContent = `Scene ${info.index + 1} of ${scenes.length}`;
+      headerDurationBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#c9a86a] animate-pulse"></span>${LOGICAL_W}&times;${LOGICAL_H} &middot; ${(totalMs / 1000).toFixed(1)}s`;
+    }
+
+    function tick(ts) {
+      if (lastTimestamp === null) lastTimestamp = ts;
+      const dt = ts - lastTimestamp;
+      lastTimestamp = ts;
+      if (isPlaying) {
+        const totalMs = getTotalMs();
+        currentTimeMs = (currentTimeMs + dt) % totalMs;
+      }
+      renderFrame(currentTimeMs);
+      requestAnimationFrame(tick);
+    }
+
+    function setPlaying(next) {
+      isPlaying = next;
+      playIcon.classList.toggle('hidden', isPlaying);
+      pauseIcon.classList.toggle('hidden', !isPlaying);
+      playPauseText.textContent = isPlaying ? 'Pause' : 'Play';
+      centerPlayIcon.classList.toggle('hidden', isPlaying);
+    }
+
+    function syncEditorToScene() {
+      const s = scenes[selectedSceneIdx];
+      editorHeading.textContent = `Editing Scene ${selectedSceneIdx + 1}: ${s.name}`;
+
+      sceneButtons.forEach((btn, i) => {
+        btn.classList.toggle('scene-pill-active', i === selectedSceneIdx);
+        const durEl = document.getElementById(`sceneDurLabel${i}`);
+        if (durEl) durEl.textContent = `${scenes[i].duration.toFixed(1)}s`;
+      });
+
+      inputRibbonText.value = s.ribbonText;
+      inputBadge.value = s.badge;
+      inputHeadline.value = s.headline;
+      inputSubtitle.value = s.subtitle;
+      inputCta.value = s.cta;
+      inputDuration.value = s.duration;
+      valDuration.textContent = `${s.duration.toFixed(1)}s`;
+
+      toggleKenBurns.checked = s.kenBurns;
+      inputImgZoom.value = s.imgZoom;
+      valImgZoom.textContent = `${s.imgZoom.toFixed(2)}×`;
+      inputImgPanX.value = s.imgPanX;
+      valImgPanX.textContent = `${s.imgPanX}%`;
+      inputImgPanY.value = s.imgPanY;
+      valImgPanY.textContent = `${s.imgPanY}%`;
+
+      if (s.bgImage) {
+        dropZoneEmpty.classList.add('hidden');
+        dropZonePreview.classList.remove('hidden');
+        bgThumbImg.src = s.bgImage.src;
+        bgFileNameLabel.textContent = s.bgFileName || 'Custom image';
+      } else {
+        dropZoneEmpty.classList.remove('hidden');
+        dropZonePreview.classList.add('hidden');
+      }
+
+      inputTextColor.value = s.textColor;
+      inputAccentColor.value = s.accentColor;
+      inputFontScale.value = s.fontScale;
+      valFontScale.textContent = `${s.fontScale.toFixed(2)}×`;
+      inputOverlayOpacity.value = s.overlayOpacity;
+      valOverlayOpacity.textContent = `${Math.round(s.overlayOpacity * 100)}%`;
+
+      posButtons.forEach((btn) => {
+        const active = btn.dataset.pos === s.position;
+        btn.classList.toggle('border-[#c9a86a]', active);
+        btn.classList.toggle('text-[#e2c588]', active);
+        btn.classList.toggle('bg-[#262119]', active);
+      });
+
+      toggleShowRibbon.checked = showRibbon;
+      toggleShowTimer.checked = showTimer;
+      toggleParticles.checked = showParticles;
+      toggleSafeZones.checked = showSafeZones;
+    }
+
+    function jumpToScene(idx) {
+      selectedSceneIdx = idx;
+      let startMs = 0;
+      for (let i = 0; i < idx; i++) startMs += scenes[i].duration * 1000;
+      currentTimeMs = startMs + 60;
+      syncEditorToScene();
+      renderFrame(currentTimeMs);
+    }
+
+    function setAspectRatio(ratioKey) {
+      const cfg = RATIOS[ratioKey];
+      if (!cfg) return;
+      currentRatioKey = ratioKey;
+      LOGICAL_W = cfg.w;
+      LOGICAL_H = cfg.h;
+      SAFE_LEFT = cfg.safeX;
+      SAFE_RIGHT = cfg.safeX;
+      SAFE_TOP = cfg.safeTop;
+      SAFE_BOTTOM = cfg.safeBottom;
+
+      canvas.width = cfg.w;
+      canvas.height = cfg.h;
+      previewFrame.style.aspectRatio = cfg.aspect;
+      previewFrame.style.maxWidth = cfg.maxW;
+
+      ratioButtons.forEach((btn) => {
+        const active = btn.dataset.ratio === ratioKey;
+        btn.classList.toggle('border-[#c9a86a]', active);
+        btn.classList.toggle('text-[#e2c588]', active);
+        btn.classList.toggle('bg-[#262119]', active);
+        btn.classList.toggle('border-[#342f27]', !active);
+        btn.classList.toggle('text-[#b0a695]', !active);
+        btn.classList.toggle('bg-[#141311]', !active);
+      });
+
+      renderFrame(currentTimeMs);
+      showToast(`Switched canvas to ${ratioKey} (${cfg.w}×${cfg.h})`);
+    }
+
+    function generateFromTopic(rawTopic) {
+      const topic = (rawTopic || '').trim();
+      if (!topic) {
+        generateFeedback.textContent = 'Please enter a topic first (e.g. "New Leopard Arrival").';
+        generateFeedback.classList.remove('hidden');
+        return;
+      }
+      const upper = topic.toUpperCase();
+      scenes[0].ribbonText = 'HARBOUR ROAD • HERMANUS';
+      scenes[0].badge = `DECEMBER 2026 • ${upper}`;
+      scenes[0].headline = topic;
+      scenes[0].subtitle = 'Harbour Road, Hermanus';
+      scenes[0].cta = 'Original Wildlife Oil Paintings by Steve Jones';
+
+      scenes[1].ribbonText = 'IN THE GALLERY';
+      scenes[1].badge = 'OPEN DAILY • 10:00 – 17:00';
+      scenes[1].headline = 'Step Inside Wild at Art';
+      scenes[1].subtitle = `Featuring ${topic} in warm gallery light`;
+      scenes[1].cta = 'Browse original African wildlife works';
+
+      scenes[2].ribbonText = 'SPOTLIGHT FEATURE';
+      scenes[2].badge = upper;
+      scenes[2].headline = topic;
+      scenes[2].subtitle = 'Rich brushwork & textured oil on canvas';
+      scenes[2].cta = 'Enquire in-gallery or online at wildatart.co.za';
+
+      scenes[3].ribbonText = 'VISIT US THIS DECEMBER';
+      scenes[3].badge = 'WILD AT ART • HERMANUS';
+      scenes[3].headline = 'Collect Something Wild';
+      scenes[3].subtitle = `Discover ${topic} on Harbour Road`;
+      scenes[3].cta = 'DM or visit wildatart.co.za for dimensions & prices';
+
+      const cleanTag = topic.replace(/[^a-zA-Z0-9]/g, '');
+      CAPTIONS.instagram = `${topic} — now on show at Wild at Art on Harbour Road, Hermanus. Step inside the gallery to experience Steve Jones’s original African wildlife oil paintings up close.\n\n📍 Harbour Road, Hermanus\n🕙 Open daily: 10:00 – 17:00\n🌐 Enquire online at wildatart.co.za\n\n#WildAtArt #SteveJonesArt #HermanusGallery #HarbourRoadHermanus #SouthAfricanWildlifeArt #OilPainting #${cleanTag || 'WildlifeArt'}`;
+      CAPTIONS.facebook = `${topic} at Wild at Art, Harbour Road, Hermanus!\n\nVisit the gallery this December to enjoy rich oil-on-canvas textures and original African wildlife paintings by Steve Jones.\n\n📍 Harbour Road, Hermanus, Western Cape\n🕙 Open daily from 10:00 to 17:00\n💬 Send us a message or visit wildatart.co.za for dimensions and pricing.\n\n#WildAtArt #Hermanus #WildlifePaintings #OriginalArt #SouthAfricanArt`;
+
+      syncEditorToScene();
+      renderCaption();
+      jumpToScene(0);
+      generateFeedback.textContent = `Generated 4 scenes and captions for “${topic}”.`;
+      generateFeedback.classList.remove('hidden');
+      setTimeout(() => generateFeedback.classList.add('hidden'), 3200);
+    }
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          scenes[selectedSceneIdx].bgImage = img;
+          scenes[selectedSceneIdx].bgFileName = file.name;
+          syncEditorToScene();
+          renderFrame(currentTimeMs);
+          showToast(`Loaded "${file.name}" onto Scene ${selectedSceneIdx + 1}`);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Event bindings
+    playPauseBtn.addEventListener('click', () => setPlaying(!isPlaying));
+    canvasOverlayToggle.addEventListener('click', () => setPlaying(!isPlaying));
+    restartBtn.addEventListener('click', () => { currentTimeMs = 0; setPlaying(true); renderFrame(0); });
+    timelineSlider.addEventListener('input', (e) => {
+      currentTimeMs = Number(e.target.value);
+      const info = getSceneInfo(currentTimeMs);
+      if (info.index !== selectedSceneIdx) {
+        selectedSceneIdx = info.index;
+        syncEditorToScene();
+      }
+      renderFrame(currentTimeMs);
+    });
+    sceneButtons.forEach((btn) => btn.addEventListener('click', () => jumpToScene(Number(btn.dataset.sceneIdx))));
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('tab-btn-active', isAct);
+          b.classList.toggle('text-[#9e9484]', !isAct);
+        });
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    generateTopicBtn.addEventListener('click', () => generateFromTopic(inputTopic.value));
+    inputTopic.addEventListener('keydown', (e) => { if (e.key === 'Enter') generateFromTopic(inputTopic.value); });
+
+    inputRibbonText.addEventListener('input', (e) => { scenes[selectedSceneIdx].ribbonText = e.target.value; renderFrame(currentTimeMs); });
+    inputBadge.addEventListener('input', (e) => { scenes[selectedSceneIdx].badge = e.target.value; renderFrame(currentTimeMs); });
+    inputHeadline.addEventListener('input', (e) => { scenes[selectedSceneIdx].headline = e.target.value; renderFrame(currentTimeMs); });
+    inputSubtitle.addEventListener('input', (e) => { scenes[selectedSceneIdx].subtitle = e.target.value; renderFrame(currentTimeMs); });
+    inputCta.addEventListener('input', (e) => { scenes[selectedSceneIdx].cta = e.target.value; renderFrame(currentTimeMs); });
+    inputDuration.addEventListener('input', (e) => {
+      scenes[selectedSceneIdx].duration = Number(e.target.value);
+      valDuration.textContent = `${scenes[selectedSceneIdx].duration.toFixed(1)}s`;
+      const durEl = document.getElementById(`sceneDurLabel${selectedSceneIdx}`);
+      if (durEl) durEl.textContent = `${scenes[selectedSceneIdx].duration.toFixed(1)}s`;
+      renderFrame(currentTimeMs);
+    });
+
+    dropZone.addEventListener('click', (e) => { if (e.target !== removeBgBtn) bgFileInput.click(); });
+    bgFileInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-[#c9a86a]'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-[#c9a86a]'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-[#c9a86a]');
+      handleImageFile(e.dataTransfer.files[0]);
+    });
+    removeBgBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      scenes[selectedSceneIdx].bgImage = null;
+      scenes[selectedSceneIdx].bgFileName = '';
+      bgFileInput.value = '';
+      syncEditorToScene();
+      renderFrame(currentTimeMs);
+    });
+    toggleKenBurns.addEventListener('change', (e) => { scenes[selectedSceneIdx].kenBurns = e.target.checked; renderFrame(currentTimeMs); });
+    resetMediaBtn.addEventListener('click', () => {
+      scenes[selectedSceneIdx].imgZoom = 1.0;
+      scenes[selectedSceneIdx].imgPanX = 0;
+      scenes[selectedSceneIdx].imgPanY = 0;
+      syncEditorToScene();
+      renderFrame(currentTimeMs);
+    });
+    inputImgZoom.addEventListener('input', (e) => {
+      scenes[selectedSceneIdx].imgZoom = Number(e.target.value);
+      valImgZoom.textContent = `${scenes[selectedSceneIdx].imgZoom.toFixed(2)}×`;
+      renderFrame(currentTimeMs);
+    });
+    inputImgPanX.addEventListener('input', (e) => {
+      scenes[selectedSceneIdx].imgPanX = Number(e.target.value);
+      valImgPanX.textContent = `${scenes[selectedSceneIdx].imgPanX}%`;
+      renderFrame(currentTimeMs);
+    });
+    inputImgPanY.addEventListener('input', (e) => {
+      scenes[selectedSceneIdx].imgPanY = Number(e.target.value);
+      valImgPanY.textContent = `${scenes[selectedSceneIdx].imgPanY}%`;
+      renderFrame(currentTimeMs);
+    });
+
+    ratioButtons.forEach((btn) => btn.addEventListener('click', () => setAspectRatio(btn.dataset.ratio)));
+    inputTextColor.addEventListener('input', (e) => { scenes[selectedSceneIdx].textColor = e.target.value; renderFrame(currentTimeMs); });
+    inputAccentColor.addEventListener('input', (e) => { scenes[selectedSceneIdx].accentColor = e.target.value; renderFrame(currentTimeMs); });
+    inputFontScale.addEventListener('input', (e) => {
+      scenes[selectedSceneIdx].fontScale = Number(e.target.value);
+      valFontScale.textContent = `${scenes[selectedSceneIdx].fontScale.toFixed(2)}×`;
+      renderFrame(currentTimeMs);
+    });
+    inputOverlayOpacity.addEventListener('input', (e) => {
+      scenes[selectedSceneIdx].overlayOpacity = Number(e.target.value);
+      valOverlayOpacity.textContent = `${Math.round(scenes[selectedSceneIdx].overlayOpacity * 100)}%`;
+      renderFrame(currentTimeMs);
+    });
+    posButtons.forEach((btn) => btn.addEventListener('click', () => {
+      scenes[selectedSceneIdx].position = btn.dataset.pos;
+      syncEditorToScene();
+      renderFrame(currentTimeMs);
+    }));
+    toggleShowRibbon.addEventListener('change', (e) => { showRibbon = e.target.checked; renderFrame(currentTimeMs); });
+    toggleShowTimer.addEventListener('change', (e) => { showTimer = e.target.checked; renderFrame(currentTimeMs); });
+    toggleParticles.addEventListener('change', (e) => { showParticles = e.target.checked; renderFrame(currentTimeMs); });
+    toggleSafeZones.addEventListener('change', (e) => { showSafeZones = e.target.checked; renderFrame(currentTimeMs); });
+
+    resetSceneBtn.addEventListener('click', () => {
+      scenes[selectedSceneIdx] = createDefaultScenes()[selectedSceneIdx];
+      syncEditorToScene();
+      renderFrame(currentTimeMs);
+      showToast(`Scene ${selectedSceneIdx + 1} reset to default.`);
+    });
+
+    function renderCaption() {
+      captionOutput.textContent = CAPTIONS[activeCaptionKey];
+    }
+    capToggleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCaptionKey = btn.dataset.cap;
+        capToggleButtons.forEach((b) => {
+          const act = b === btn;
+          b.classList.toggle('bg-[#24211b]', act);
+          b.classList.toggle('border-[#c9a86a]/60', act);
+          b.classList.toggle('text-[#e2c588]', act);
+          b.classList.toggle('bg-[#141311]', !act);
+          b.classList.toggle('border-[#342f27]', !act);
+          b.classList.toggle('text-[#9e9484]', !act);
+        });
+        renderCaption();
+      });
+    });
+    copyCaptionBtn.addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = CAPTIONS[activeCaptionKey];
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        copyFeedback.classList.remove('opacity-0');
+        setTimeout(() => copyFeedback.classList.add('opacity-0'), 1800);
+      } catch (_) {}
+      document.body.removeChild(ta);
+    });
+
+    // Export PNG (high-resolution snapshot of the current frame)
+    exportPngBtn.addEventListener('click', () => {
+      try {
+        renderFrame(currentTimeMs);
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `wild-at-art-18-dec-${currentRatioKey.replace(':', 'x')}-scene-${selectedSceneIdx + 1}.png`;
+        a.click();
+        showToast('Saved high-resolution PNG frame!');
+      } catch (err) {
+        showToast('Could not export PNG in this browser context.');
+      }
+    });
+
+    // Export Video (prefers MP4 when supported, gracefully falls back to WebM)
+    exportVideoBtn.addEventListener('click', () => {
+      if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+        showToast('Direct video export is not supported in this browser. Try Chrome, Edge, or Safari.');
+        return;
+      }
+
+      try {
+        const candidates = [
+          { mime: 'video/mp4;codecs=avc1', ext: 'mp4' },
+          { mime: 'video/mp4', ext: 'mp4' },
+          { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+          { mime: 'video/webm', ext: 'webm' }
+        ];
+        const chosen = candidates.find((c) => MediaRecorder.isTypeSupported(c.mime)) || { mime: '', ext: 'webm' };
+        const stream = canvas.captureStream(30);
+        const recorder = chosen.mime
+          ? new MediaRecorder(stream, { mimeType: chosen.mime })
+          : new MediaRecorder(stream);
+        const chunks = [];
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+        recorder.onstop = () => {
+          recordingIndicator.classList.add('hidden');
+          exportVideoBtn.disabled = false;
+          const blobType = chosen.ext === 'mp4' ? 'video/mp4' : 'video/webm';
+          const blob = new Blob(chunks, { type: blobType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `wild-at-art-18-dec-${currentRatioKey.replace(':', 'x')}.${chosen.ext}`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast(
+            chosen.ext === 'mp4'
+              ? 'Video exported as MP4!'
+              : 'Your browser recorded WebM (MP4 not supported here). Saved as .webm.'
+          );
+        };
+
+        exportVideoBtn.disabled = true;
+        recordingIndicator.classList.remove('hidden');
+        currentTimeMs = 0;
+        setPlaying(true);
+        recorder.start();
+
+        setTimeout(() => {
+          if (recorder.state === 'recording') recorder.stop();
+        }, getTotalMs() + 140);
+      } catch (err) {
+        recordingIndicator.classList.add('hidden');
+        exportVideoBtn.disabled = false;
+        showToast('Video recording could not start. Please try Chrome or Edge desktop.');
+      }
+    });
+
+    // Initialise
+    syncEditorToScene();
+    renderCaption();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "title": "Demo Launch Campaign",
+  "ratio": "9:16",
+  "fontPreset": "modern-sans",
+  "transition": "slide-up",
+  "transitionMs": 450,
+  "brand": {
+    "brandName": "Acme Studio",
+    "tagline": "Modern tools for independent creators",
+    "location": "Remote · Global",
+    "website": "example.com",
+    "handle": "@acmestudio",
+    "hours": "New Release · Spring",
+    "defaultCta": "Explore at example.com"
+  },
+  "logo": {
+    "enabled": true,
+    "src": null,
+    "fileName": "",
+    "position": "bottom-right",
+    "scale": 0.14,
+    "opacity": 0.9,
+    "margin": 56
+  },
+  "audioPrefs": {
+    "volume": 0.8,
+    "muted": false,
+    "fadeInSec": 0.8,
+    "fadeOutSec": 1.2,
+    "loop": true
+  },
+  "overlays": {
+    "showRibbon": true,
+    "showTimer": true,
+    "showProgressBar": true,
+    "showParticles": true,
+    "showVignette": true
+  },
+  "scenes": [
+    {
+      "id": "demo_1",
+      "name": "Announcement Hook",
+      "ribbonText": "Now Available",
+      "badge": "Acme Studio",
+      "headline": "Launch Faster With Confidence",
+      "subtitle": "A crisp modular template built for repeatable social campaigns.",
+      "cta": "Swipe for highlights",
+      "duration": 3.5,
+      "backdropStyle": "radial-studio",
+      "backdropColorA": "#0b1220",
+      "backdropColorB": "#1d3566",
+      "textColor": "#f1f5f9",
+      "accentColor": "#60a5fa",
+      "overlayOpacity": 0.25,
+      "fontScale": 1.0,
+      "position": "center",
+      "align": "center",
+      "scrim": "none",
+      "showFrameBorder": false,
+      "media": {
+        "src": null,
+        "fileName": "",
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "motion": "zoom-in"
+      }
+    },
+    {
+      "id": "demo_2",
+      "name": "Feature Overview",
+      "ribbonText": "Key Features",
+      "badge": "01 · Multi-Format",
+      "headline": "One Project, Four Aspect Ratios",
+      "subtitle": "Switch instantly between 9:16, 4:5, 1:1, and 16:9 with safe-zone framing.",
+      "cta": "Built for modern teams",
+      "duration": 3.5,
+      "backdropStyle": "geometric-grid",
+      "backdropColorA": "#0f172a",
+      "backdropColorB": "#1e3a5f",
+      "textColor": "#f1f5f9",
+      "accentColor": "#60a5fa",
+      "overlayOpacity": 0.28,
+      "fontScale": 0.94,
+      "position": "center",
+      "align": "left",
+      "scrim": "none",
+      "showFrameBorder": false,
+      "media": {
+        "src": null,
+        "fileName": "",
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "motion": "pan-right"
+      }
+    },
+    {
+      "id": "demo_3",
+      "name": "Closing CTA",
+      "ribbonText": "Get Started",
+      "badge": "Available Now",
+      "headline": "Build Your Next Reel Today",
+      "subtitle": "Customize copy, brand logo, and background audio in minutes.",
+      "cta": "Visit example.com",
+      "duration": 4.0,
+      "backdropStyle": "layered-waves",
+      "backdropColorA": "#0b1220",
+      "backdropColorB": "#1a3059",
+      "textColor": "#f1f5f9",
+      "accentColor": "#60a5fa",
+      "overlayOpacity": 0.24,
+      "fontScale": 0.98,
+      "position": "center",
+      "align": "center",
+      "scrim": "none",
+      "showFrameBorder": true,
+      "media": {
+        "src": null,
+        "fileName": "",
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "motion": "static"
+      }
+    }
+  ],
+  "captions": {
+    "instagram": "Launch Faster With Confidence — built with Acme Studio.\n\nMore info: example.com\n\n#AcmeStudio #LaunchCampaign #SocialVideo",
+    "linkedin": "Sharing our latest Demo Launch Campaign template built for multi-format social video.\n\nExplore at example.com",
+    "facebook": "Launch faster with repeatable templates across every aspect ratio. Visit example.com to learn more.",
+    "tiktok": "One project, four formats — customize and export in minutes. #AcmeStudio #Reels"
+  }
+}
